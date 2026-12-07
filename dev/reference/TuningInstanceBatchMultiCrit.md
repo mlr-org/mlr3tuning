@@ -119,6 +119,9 @@ The benchmark result (`$benchmark_result`) allows to score the
 hyperparameter configurations again on a different measure.
 Alternatively, measures can be supplied to
 [`as.data.table()`](https://rdrr.io/pkg/data.table/man/as.data.table.html).
+To score the configurations on the train sets of the resampling, pass a
+measure with `predict_sets = "train"`. This requires that the learner
+predicts on the train sets (`predict_sets = c("train", "test")`).
 
 The [mlr3viz](https://CRAN.R-project.org/package=mlr3viz) package
 provides visualizations for tuning results.
@@ -355,26 +358,24 @@ tuner = tnr("random_search", batch_size = 2)
 
 # Run tuning
 tuner$optimize(instance)
-#>           cp learner_param_vals  x_domain classif.ce  time_train
-#>        <num>             <list>    <list>      <num>       <num>
-#> 1: -3.759791          <list[2]> <list[1]> 0.09583016 0.002333333
-#> 2: -2.565382          <list[2]> <list[1]> 0.09583016 0.002333333
+#>           cp learner_param_vals  x_domain classif.ce time_train
+#>        <num>             <list>    <list>      <num>      <num>
+#> 1: -2.333153          <list[2]> <list[1]> 0.06692093      0.003
 
 # Optimal hyperparameter configurations
 instance$result
-#>           cp learner_param_vals  x_domain classif.ce  time_train
-#>        <num>             <list>    <list>      <num>       <num>
-#> 1: -3.759791          <list[2]> <list[1]> 0.09583016 0.002333333
-#> 2: -2.565382          <list[2]> <list[1]> 0.09583016 0.002333333
+#>           cp learner_param_vals  x_domain classif.ce time_train
+#>        <num>             <list>    <list>      <num>      <num>
+#> 1: -2.333153          <list[2]> <list[1]> 0.06692093      0.003
 
 # Inspect all evaluated configurations
 as.data.table(instance$archive)
 #>           cp classif.ce  time_train runtime_learners           timestamp
 #>        <num>      <num>       <num>            <num>              <POSc>
-#> 1: -3.259804 0.09583016 0.009333333            0.037 2026-09-23 13:10:48
-#> 2: -3.759791 0.09583016 0.002333333            0.013 2026-09-23 13:10:48
-#> 3: -2.565382 0.09583016 0.002333333            0.013 2026-09-23 13:10:48
-#> 4: -3.080830 0.09583016 0.002666667            0.016 2026-09-23 13:10:48
+#> 1: -2.333153 0.06692093 0.003000000            0.017 2026-12-07 17:44:15
+#> 2: -8.107573 0.06692093 0.003666667            0.021 2026-12-07 17:44:15
+#> 3: -9.206174 0.06692093 0.003666667            0.021 2026-12-07 17:44:16
+#> 4: -5.929583 0.06692093 0.009333333            0.039 2026-12-07 17:44:16
 #>    warnings errors  x_domain batch_nr  resample_result
 #>       <int>  <int>    <list>    <int>           <list>
 #> 1:        0      0 <list[1]>        1 <ResampleResult>

@@ -263,6 +263,21 @@ be not instantiated. If an instantiated resampling is passed, the
 fails when a row id of the inner resampling is not present in the
 training set of the outer resampling.
 
+## Train Set Performance
+
+By default, the hyperparameter configurations are only scored on the
+test sets of the inner resampling. To compare the performance on the
+train and test sets, e.g. to visualize overfitting, set
+`predict_sets = c("train", "test")` on the learner. After tuning, the
+configurations can be scored on a measure with `predict_sets = "train"`
+by passing it to
+[`as.data.table()`](https://rdrr.io/pkg/data.table/man/as.data.table.html)
+on the archive (see examples). This requires
+`store_benchmark_result = TRUE`. Otherwise, the train set measure can be
+scored while tuning with the
+[mlr3tuning.measures](https://mlr3tuning.mlr-org.com/dev/reference/mlr3tuning.measures.md)
+callback.
+
 ## Examples
 
 ``` r

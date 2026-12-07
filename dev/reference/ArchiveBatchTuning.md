@@ -70,6 +70,9 @@ The benchmark result (`$benchmark_result`) allows to score the
 hyperparameter configurations again on a different measure.
 Alternatively, measures can be supplied to
 [`as.data.table()`](https://rdrr.io/pkg/data.table/man/as.data.table.html).
+To score the configurations on the train sets of the resampling, pass a
+measure with `predict_sets = "train"`. This requires that the learner
+predicts on the train sets (`predict_sets = c("train", "test")`).
 
 The [mlr3viz](https://CRAN.R-project.org/package=mlr3viz) package
 provides visualizations for tuning results.

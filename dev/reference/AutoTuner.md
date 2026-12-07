@@ -66,6 +66,21 @@ the inner resampling should be not instantiated. If an instantiated
 resampling is passed, the AutoTuner fails when a row id of the inner
 resampling is not present in the training set of the outer resampling.
 
+## Train Set Performance
+
+By default, the hyperparameter configurations are only scored on the
+test sets of the inner resampling. To compare the performance on the
+train and test sets, e.g. to visualize overfitting, set
+`predict_sets = c("train", "test")` on the learner. After tuning, the
+configurations can be scored on a measure with `predict_sets = "train"`
+by passing it to
+[`as.data.table()`](https://rdrr.io/pkg/data.table/man/as.data.table.html)
+on the archive (see examples). This requires
+`store_benchmark_result = TRUE`. Otherwise, the train set measure can be
+scored while tuning with the
+[mlr3tuning.measures](https://mlr3tuning.mlr-org.com/dev/reference/mlr3tuning.measures.md)
+callback.
+
 ## Default Measures
 
 If no measure is passed, the default measure is used. The default
@@ -624,6 +639,35 @@ at$tuning_instance
 #> 4:       0.05    -5
 
 
+# Train Set Performance
+
+# predict on the train and test sets of the inner resampling
+learner = lrn("classif.rpart",
+  cp = to_tune(1e-04, 1e-1),
+  predict_sets = c("train", "test")
+)
+
+at = auto_tuner(
+  tuner = tnr("grid_search", resolution = 5),
+  learner = learner,
+  resampling = rsmp("cv", folds = 3),
+  measure = msr("classif.ce"))
+
+at$train(tsk("sonar"))
+
+# score configurations on the train sets
+as.data.table(at$archive,
+  measures = msr("classif.ce", predict_sets = "train", id = "ce_train")
+)[, .(cp, classif.ce, ce_train)]
+#>          cp classif.ce  ce_train
+#>       <num>      <num>     <num>
+#> 1: 0.050050  0.3124224 0.1658326
+#> 2: 0.075025  0.2980676 0.1850867
+#> 3: 0.000100  0.3028295 0.1465958
+#> 4: 0.100000  0.2980676 0.1971640
+#> 5: 0.025075  0.3028295 0.1465958
+
+
 # Nested Resampling
 
 at = auto_tuner(
@@ -638,11 +682,11 @@ rr = resample(task, at, resampling_outer, store_models = TRUE)
 
 # retrieve inner tuning results.
 extract_inner_tuning_results(rr)
-#>    iteration        cp classif.ce learner_param_vals  x_domain  task_id
-#>        <int>     <num>      <num>             <list>    <list>   <char>
-#> 1:         1 -2.421343 0.06578947          <list[2]> <list[1]> penguins
-#> 2:         2 -7.917442 0.06493506          <list[2]> <list[1]> penguins
-#> 3:         3 -8.698664 0.03947368          <list[2]> <list[1]> penguins
+#>    iteration          cp classif.ce learner_param_vals  x_domain  task_id
+#>        <int>       <num>      <num>             <list>    <list>   <char>
+#> 1:         1 0.075074465 0.09210526          <list[2]> <list[1]> penguins
+#> 2:         2 0.007312221 0.06493506          <list[2]> <list[1]> penguins
+#> 3:         3 0.016809526 0.06578947          <list[2]> <list[1]> penguins
 #>             learner_id resampling_id
 #>                 <char>        <char>
 #> 1: classif.rpart.tuned            cv
@@ -653,13 +697,14 @@ extract_inner_tuning_results(rr)
 rr$score()
 #>     task_id          learner_id resampling_id iteration classif.ce
 #>      <char>              <char>        <char>     <int>      <num>
-#> 1: penguins classif.rpart.tuned            cv         1 0.06956522
-#> 2: penguins classif.rpart.tuned            cv         2 0.06956522
-#> 3: penguins classif.rpart.tuned            cv         3 0.01754386
-#> Hidden columns: task, learner, resampling, prediction_test
+#> 1: penguins classif.rpart.tuned            cv         1 0.09565217
+#> 2: penguins classif.rpart.tuned            cv         2 0.04347826
+#> 3: penguins classif.rpart.tuned            cv         3 0.04385965
+#> Hidden columns: task, learner, resampling, prediction_train,
+#>   prediction_test
 
 # unbiased performance of the final model trained on the full data set
 rr$aggregate()
 #> classif.ce 
-#> 0.05222476 
+#> 0.06099669 
 ```

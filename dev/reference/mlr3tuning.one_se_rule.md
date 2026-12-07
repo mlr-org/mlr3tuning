@@ -36,7 +36,7 @@ instance = tune(
 
 # Hyperparameter configuration with the smallest feature set within one standard error of the best
 instance$result
-#>           cp n_features learner_param_vals  x_domain classif.ce
-#>        <num>      <num>             <list>    <list>      <num>
-#> 1: -3.089941   4.666667          <list[2]> <list[1]>  0.2887509
+#>          cp n_features learner_param_vals  x_domain classif.ce
+#>       <num>      <num>             <list>    <list>      <num>
+#> 1: -3.23403   4.333333          <list[2]> <list[1]>  0.2739821
 ```

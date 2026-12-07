@@ -200,9 +200,9 @@ tuner = tnr("random_search", batch_size = 2)
 
 # Run tuning
 tuner$optimize(instance)
-#>           cp learner_param_vals  x_domain classif.ce
-#>        <num>             <list>    <list>      <num>
-#> 1: -2.765583          <list[2]> <list[1]> 0.05812357
+#>         cp learner_param_vals  x_domain classif.ce
+#>      <num>             <list>    <list>      <num>
+#> 1: -6.3631          <list[2]> <list[1]> 0.06397152
 
 # Set optimal hyperparameter configuration to learner
 learner$param_set$values = instance$result_learner_param_vals
@@ -214,10 +214,10 @@ learner$train(task)
 as.data.table(instance$archive)
 #>           cp classif.ce runtime_learners           timestamp warnings errors
 #>        <num>      <num>            <num>              <POSc>    <int>  <int>
-#> 1: -8.421525 0.06102212            0.037 2026-09-23 13:11:16        0      0
-#> 2: -5.016806 0.06102212            0.015 2026-09-23 13:11:16        0      0
-#> 3: -7.741050 0.06102212            0.017 2026-09-23 13:11:16        0      0
-#> 4: -2.765583 0.05812357            0.016 2026-09-23 13:11:16        0      0
+#> 1: -6.363100 0.06397152            0.024 2026-12-07 17:44:51        0      0
+#> 2: -3.983946 0.06689550            0.018 2026-12-07 17:44:51        0      0
+#> 3: -3.868232 0.06689550            0.021 2026-12-07 17:44:52        0      0
+#> 4: -4.102795 0.06689550            0.019 2026-12-07 17:44:52        0      0
 #>     x_domain batch_nr  resample_result
 #>       <list>    <int>           <list>
 #> 1: <list[1]>        1 <ResampleResult>

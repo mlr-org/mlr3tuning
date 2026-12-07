@@ -149,6 +149,9 @@ The benchmark result (`$benchmark_result`) allows to score the
 hyperparameter configurations again on a different measure.
 Alternatively, measures can be supplied to
 [`as.data.table()`](https://rdrr.io/pkg/data.table/man/as.data.table.html).
+To score the configurations on the train sets of the resampling, pass a
+measure with `predict_sets = "train"`. This requires that the learner
+predicts on the train sets (`predict_sets = c("train", "test")`).
 
 The [mlr3viz](https://CRAN.R-project.org/package=mlr3viz) package
 provides visualizations for tuning results.
@@ -386,7 +389,7 @@ tuner = tnr("random_search", batch_size = 2)
 tuner$optimize(instance)
 #>           cp learner_param_vals  x_domain classif.ce
 #>        <num>             <list>    <list>      <num>
-#> 1: -3.036646          <list[2]> <list[1]> 0.06392067
+#> 1: -3.488825          <list[2]> <list[1]> 0.08131198
 
 # Set optimal hyperparameter configuration to learner
 learner$param_set$values = instance$result_learner_param_vals
@@ -398,10 +401,10 @@ learner$train(task)
 as.data.table(instance$archive)
 #>           cp classif.ce runtime_learners           timestamp warnings errors
 #>        <num>      <num>            <num>              <POSc>    <int>  <int>
-#> 1: -3.036646 0.06392067            0.016 2026-09-23 13:10:49        0      0
-#> 2: -5.238604 0.06392067            0.020 2026-09-23 13:10:49        0      0
-#> 3: -7.255326 0.06392067            0.020 2026-09-23 13:10:49        0      0
-#> 4: -6.314690 0.06392067            0.016 2026-09-23 13:10:49        0      0
+#> 1: -7.572601 0.09580473            0.020 2026-12-07 17:44:17        0      0
+#> 2: -3.488825 0.08131198            0.019 2026-12-07 17:44:17        0      0
+#> 3: -8.374294 0.09580473            0.020 2026-12-07 17:44:17        0      0
+#> 4: -7.196853 0.09580473            0.020 2026-12-07 17:44:17        0      0
 #>     x_domain batch_nr  resample_result
 #>       <list>    <int>           <list>
 #> 1: <list[1]>        1 <ResampleResult>
