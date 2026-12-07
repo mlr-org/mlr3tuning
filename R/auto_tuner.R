@@ -5,6 +5,7 @@
 #' @inheritSection TuningInstanceBatchSingleCrit Resources
 #' @inherit AutoTuner details
 #' @inheritSection AutoTuner Nested Resampling
+#' @inheritSection AutoTuner Train Set Performance
 #'
 #' @return [AutoTuner].
 #'

@@ -44,6 +44,17 @@ If an instantiated resampling is passed, the \link{AutoTuner} fails when a row i
 in the training set of the outer resampling.
 }
 
+\section{Train Set Performance}{
+
+By default, the hyperparameter configurations are only scored on the test sets of the inner resampling.
+To compare the performance on the train and test sets, e.g. to visualize overfitting,
+set \code{predict_sets = c("train", "test")} on the learner.
+After tuning, the configurations can be scored on a measure with \code{predict_sets = "train"}
+by passing it to \code{as.data.table()} on the archive (see examples).
+This requires \code{store_benchmark_result = TRUE}.
+Otherwise, the train set measure can be scored while tuning with the \link{mlr3tuning.measures} callback.
+}
+
 \section{Default Measures}{
 
 If no measure is passed, the default measure is used.
@@ -130,6 +141,28 @@ at$learner
 
 # shortcut tuning instance
 at$tuning_instance
+
+
+# Train Set Performance
+
+# predict on the train and test sets of the inner resampling
+learner = lrn("classif.rpart",
+  cp = to_tune(1e-04, 1e-1),
+  predict_sets = c("train", "test")
+)
+
+at = auto_tuner(
+  tuner = tnr("grid_search", resolution = 5),
+  learner = learner,
+  resampling = rsmp("cv", folds = 3),
+  measure = msr("classif.ce"))
+
+at$train(tsk("sonar"))
+
+# score configurations on the train sets
+as.data.table(at$archive,
+  measures = msr("classif.ce", predict_sets = "train", id = "ce_train")
+)[, .(cp, classif.ce, ce_train)]
 
 
 # Nested Resampling

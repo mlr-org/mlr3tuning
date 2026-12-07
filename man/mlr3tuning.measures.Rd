@@ -10,6 +10,11 @@ Usually, the configurations can be scored on additional measures after tuning (s
 However, if the memory is not sufficient to store the \link[mlr3:BenchmarkResult]{mlr3::BenchmarkResult},
 it is necessary to score the additional measures while tuning.
 The measures are not taken into account by the tuner.
+
+The callback can also score the configurations on the train sets of the resampling,
+e.g. to compare train and test performance.
+For this, the learner must predict on the train sets (\code{predict_sets = c("train", "test")}),
+and the additional measure must be scored on them (\code{predict_sets = "train"}).
 }
 \examples{
 clbk("mlr3tuning.measures")
@@ -24,5 +29,23 @@ instance = tune(
   term_evals = 4,
   callbacks = clbk("mlr3tuning.measures", measures = msr("classif.acc"))
 )
+
+# additionally score the configurations on the train sets
+instance = tune(
+  tuner = tnr("random_search", batch_size = 2),
+  task = tsk("sonar"),
+  learner = lrn("classif.rpart",
+    cp = to_tune(1e-04, 1e-1),
+    predict_sets = c("train", "test")
+  ),
+  resampling = rsmp("cv", folds = 3),
+  measures = msr("classif.ce"),
+  term_evals = 4,
+  callbacks = clbk("mlr3tuning.measures",
+    measures = msr("classif.ce", predict_sets = "train", id = "ce_train")
+  )
+)
+
+as.data.table(instance$archive)[, .(cp, classif.ce, ce_train)]
 
 }
