@@ -53,6 +53,9 @@ For a complete list of all getters see the methods section.
 The benchmark result (\verb{$benchmark_result}) allows to score
 the hyperparameter configurations again on a different measure.
 Alternatively, measures can be supplied to \code{as.data.table()}.
+To score the configurations on the train sets of the resampling,
+pass a measure with \code{predict_sets = "train"}.
+This requires that the learner predicts on the train sets (\code{predict_sets = c("train", "test")}).
 
 The \CRANpkg{mlr3viz} package provides visualizations for tuning results.
 }

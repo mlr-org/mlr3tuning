@@ -169,6 +169,17 @@ If an instantiated resampling is passed, the \link{AutoTuner} fails when a row i
 in the training set of the outer resampling.
 }
 
+\section{Train Set Performance}{
+
+By default, the hyperparameter configurations are only scored on the test sets of the inner resampling.
+To compare the performance on the train and test sets, e.g. to visualize overfitting,
+set \code{predict_sets = c("train", "test")} on the learner.
+After tuning, the configurations can be scored on a measure with \code{predict_sets = "train"}
+by passing it to \code{as.data.table()} on the archive (see examples).
+This requires \code{store_benchmark_result = TRUE}.
+Otherwise, the train set measure can be scored while tuning with the \link{mlr3tuning.measures} callback.
+}
+
 \examples{
 at = auto_tuner(
   tuner = tnr("random_search"),
