@@ -358,24 +358,24 @@ tuner = tnr("random_search", batch_size = 2)
 
 # Run tuning
 tuner$optimize(instance)
-#>           cp learner_param_vals  x_domain classif.ce time_train
-#>        <num>             <list>    <list>      <num>      <num>
-#> 1: -2.333153          <list[2]> <list[1]> 0.06692093      0.003
+#>           cp learner_param_vals  x_domain classif.ce  time_train
+#>        <num>             <list>    <list>      <num>       <num>
+#> 1: -2.333153          <list[2]> <list[1]> 0.06692093 0.003333333
 
 # Optimal hyperparameter configurations
 instance$result
-#>           cp learner_param_vals  x_domain classif.ce time_train
-#>        <num>             <list>    <list>      <num>      <num>
-#> 1: -2.333153          <list[2]> <list[1]> 0.06692093      0.003
+#>           cp learner_param_vals  x_domain classif.ce  time_train
+#>        <num>             <list>    <list>      <num>       <num>
+#> 1: -2.333153          <list[2]> <list[1]> 0.06692093 0.003333333
 
 # Inspect all evaluated configurations
 as.data.table(instance$archive)
 #>           cp classif.ce  time_train runtime_learners           timestamp
 #>        <num>      <num>       <num>            <num>              <POSc>
-#> 1: -2.333153 0.06692093 0.003000000            0.017 2026-12-07 17:44:15
-#> 2: -8.107573 0.06692093 0.003666667            0.021 2026-12-07 17:44:15
-#> 3: -9.206174 0.06692093 0.003666667            0.021 2026-12-07 17:44:16
-#> 4: -5.929583 0.06692093 0.009333333            0.039 2026-12-07 17:44:16
+#> 1: -2.333153 0.06692093 0.003333333            0.019 2026-12-14 10:14:10
+#> 2: -8.107573 0.06692093 0.003666667            0.020 2026-12-14 10:14:10
+#> 3: -9.206174 0.06692093 0.003666667            0.020 2026-12-14 10:14:10
+#> 4: -5.929583 0.06692093 0.004000000            0.020 2026-12-14 10:14:10
 #>    warnings errors  x_domain batch_nr  resample_result
 #>       <int>  <int>    <list>    <int>           <list>
 #> 1:        0      0 <list[1]>        1 <ResampleResult>
