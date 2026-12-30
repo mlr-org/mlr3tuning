@@ -428,7 +428,7 @@ load_callback_async_one_se_rule = function() {
       } else {
         # select smallest feature set within one standard error of the best
         best_y = context$result_y
-        best = data[y > best_y - se & y < best_y + se, ][which.min(get("n_features"))]
+        best = data[y >= best_y - se & y <= best_y + se, ][which.min(get("n_features"))]
       }
 
       cols_x = context$instance$archive$cols_x
@@ -487,7 +487,7 @@ load_callback_one_se_rule = function() {
       } else {
         # select smallest feature set within one standard error of the best
         best_y = context$result_y
-        best = data[y > best_y - se & y < best_y + se, ][which.min(get("n_features"))]
+        best = data[y >= best_y - se & y <= best_y + se, ][which.min(get("n_features"))]
       }
 
       cols_x = context$instance$archive$cols_x
